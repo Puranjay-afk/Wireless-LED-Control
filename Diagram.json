@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -3, "left": 2.8, "attrs": {} },
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -91.3, "left": -235.4, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r1", "top": -70, "left": 140, "attrs": { "value": "220" } },
+    {
+      "type": "wokwi-led",
+      "id": "led",
+      "top": -70.8,
+      "left": 215,
+      "attrs": { "color": "red", "flip": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:3V3", "bb1:tp.1", "red", [ "h47.7", "v-86.4", "h123.2" ] ],
+    [ "esp:GND.1", "bb1:tn.1", "black", [ "h114.9", "v-38.4" ] ],
+    [ "esp:D15", "bb1:5t.e", "green", [] ],
+    [ "esp:D2", "bb1:15t.e", "orange", [ "h86.1", "v47.3" ] ],
+    [ "r1:1", "bb1:15t.c", "orange", [ "h-5.6", "v134.55" ] ],
+    [ "r1:2", "bb1:19t.c", "orange", [] ],
+    [ "led:A", "bb1:19t.d", "orange", [ "h-9.2", "v108.6" ] ],
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "led:C", "bb1:tn.16", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
